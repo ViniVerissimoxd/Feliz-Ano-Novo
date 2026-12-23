@@ -21,19 +21,19 @@ const DATA_INICIO = new Date("2026-03-28T12:05:00");
 const memorias = [
 
     {
-        imagem: "fotos/foto1.jpg",
+        imagem: "fotos/file_00000000a730720e891289d83bd31b02~2.png",
         titulo: "O começo de tudo",
         mensagem: "Toda história tem um começo, e eu sou muito feliz por a nossa ter começado."
     },
 
     {
-        imagem: "fotos/foto2.jpg",
+        imagem: "fotos/IMG-20260529-WA0028.jpg",
         titulo: "Um momento especial",
         mensagem: "Existem momentos simples que se tornam inesquecíveis quando estou com você."
     },
 
     {
-        imagem: "fotos/foto3.jpg",
+        imagem: "fotos/",
         titulo: "Meu sorriso favorito",
         mensagem: "Seu sorriso é uma das coisas que eu nunca quero deixar de ver."
     },
