@@ -400,10 +400,12 @@ footer {
 }
 
 .instrucao {
-    margin-top: 20px;
-    color: #b9a9c7;
-    font-size: 11px;
-    letter-spacing: 0.5px;
+    margin-top: 0;
+    margin-bottom: 28px;
+    color: #d8c8e8;
+    font-size: 16px;
+    letter-spacing: 0.7px;
+    line-height: 1.6;
 }
 
 .frase-final {
@@ -436,8 +438,10 @@ footer {
 .frase-final strong {
     display: block;
     color: var(--dourado);
-    font-size: 13px;
+    font-size: 19px;
     font-weight: 500;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
 }
 
 footer {
