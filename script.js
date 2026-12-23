@@ -33,7 +33,7 @@ const memorias = [
     },
 
     {
-        imagem: "fotos/",
+        imagem: "fotos/20260815_171444.jpg",
         titulo: "Meu sorriso favorito",
         mensagem: "Seu sorriso é uma das coisas que eu nunca quero deixar de ver."
     },
