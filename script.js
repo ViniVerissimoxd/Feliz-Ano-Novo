@@ -1,22 +1,14 @@
+
 // ==========================================
 // 1. DATA DE INÍCIO DO NAMORO
 // ==========================================
-
-// IMPORTANTE:
-// Troque a data abaixo pela data em que vocês começaram a namorar.
-// Formato: ANO-MÊS-DIA e horário.
-// Exemplo: 15 de junho de 2024, às 20h30:
-// new Date("2024-06-15T20:30:00")
 
 const DATA_INICIO = new Date("2026-03-28T12:05:00");
 
 
 // ==========================================
-// 2. INFORMAÇÕES DAS CINCO FOTOGRAFIAS
+// 2. CINCO LEMBRANÇAS
 // ==========================================
-
-// Depois, você poderá trocar os títulos e as mensagens.
-// As imagens devem estar dentro da pasta "fotos".
 
 const memorias = [
 
@@ -72,7 +64,6 @@ function adicionarMeses(data, quantidade) {
     resultado.setDate(1);
     resultado.setMonth(resultado.getMonth() + quantidade);
 
-    // Evita problemas com meses que têm menos dias.
     const ultimoDia = new Date(
         resultado.getFullYear(),
         resultado.getMonth() + 1,
@@ -84,39 +75,26 @@ function adicionarMeses(data, quantidade) {
     return resultado;
 }
 
-
 function atualizarContador() {
 
     const agora = new Date();
 
-    if (Number.isNaN(DATA_INICIO.getTime())) {
-        elementoData.textContent = "Confira a data de início no script.js.";
-        return;
-    }
-
     if (agora < DATA_INICIO) {
-
         elementoMeses.textContent = "0";
         elementoDias.textContent = "0";
         elementoHoras.textContent = "0";
-
-        elementoData.textContent =
-            "A data de início está no futuro. Confira o calendário.";
-
+        elementoData.textContent = "Nossa história está prestes a começar.";
         return;
     }
 
-    const diferenca = agora - DATA_INICIO;
-
     const totalDias = Math.floor(
-        diferenca / (1000 * 60 * 60 * 24)
+        (agora - DATA_INICIO) / (1000 * 60 * 60 * 24)
     );
 
     const totalHoras = Math.floor(
-        diferenca / (1000 * 60 * 60)
+        (agora - DATA_INICIO) / (1000 * 60 * 60)
     );
 
-    // Calcula os meses completos de namoro.
     let meses =
         (agora.getFullYear() - DATA_INICIO.getFullYear()) * 12 +
         (agora.getMonth() - DATA_INICIO.getMonth());
@@ -135,11 +113,10 @@ function atualizarContador() {
         year: "numeric"
     });
 
-    elementoData.textContent = `Nossa história começou em ${dataBonita}. ♡`;
+    elementoData.textContent =
+        `Nossa história começou em ${dataBonita}. ♡`;
 }
 
-
-// Atualiza o contador a cada segundo.
 atualizarContador();
 setInterval(atualizarContador, 1000);
 
@@ -171,7 +148,7 @@ botaoMusica.addEventListener("click", async () => {
         } catch (erro) {
 
             avisoMusica.textContent =
-                "Adicione o arquivo musica.mp3 ao repositório para ouvir a música.";
+                "Não foi possível tocar a música. Confira o arquivo musica.mp3.";
 
         }
 
@@ -181,7 +158,8 @@ botaoMusica.addEventListener("click", async () => {
 
         textoMusica.textContent = "Tocar nossa música";
         iconeMusica.textContent = "♫";
-        avisoMusica.textContent = "Uma música para acompanhar nossa história.";
+        avisoMusica.textContent =
+            "Uma música para acompanhar nossa história. ♡";
 
         botaoMusica.setAttribute("aria-pressed", "false");
 
@@ -194,45 +172,26 @@ botaoMusica.addEventListener("click", async () => {
 // 5. CARREGAMENTO DAS FOTOGRAFIAS
 // ==========================================
 
-document.querySelectorAll(".polaroid").forEach((botao) => {
+document.querySelectorAll(".planeta").forEach((planeta) => {
 
-    // Identifica qual fotografia pertence a esta moldura.
-    const indice = Number(botao.dataset.foto);
-
-    // Busca as informações da fotografia no array memorias.
+    const indice = Number(planeta.dataset.foto);
     const memoria = memorias[indice];
+    const imagem = planeta.querySelector("img");
 
-    // Encontra a imagem dentro da moldura Polaroid.
-    const imagem = botao.querySelector(".area-foto img");
-
-    // Verifica se os elementos existem.
     if (!memoria || !imagem) return;
 
-    // Coloca o caminho correto da fotografia.
     imagem.src = memoria.imagem;
-
-    // Define o texto alternativo.
     imagem.alt = memoria.titulo;
 
-    // Quando a imagem carregar corretamente:
-    imagem.addEventListener("load", () => {
-
-        imagem.parentElement.classList.add("tem-foto");
-
-    });
-
-    // Se houver erro ao carregar:
     imagem.addEventListener("error", () => {
-
-        imagem.style.display = "none";
-
+        console.error("Não foi possível carregar:", memoria.imagem);
     });
 
 });
 
 
 // ==========================================
-// 6. ABRIR AS FOTOGRAFIAS
+// 6. JANELA DAS FOTOGRAFIAS
 // ==========================================
 
 const modal = document.getElementById("modal-foto");
@@ -243,8 +202,7 @@ const botaoFechar = document.getElementById("fechar-modal");
 
 let ultimoBotaoClicado = null;
 
-
-document.querySelectorAll(".polaroid").forEach((botao) => {
+document.querySelectorAll(".planeta").forEach((botao) => {
 
     botao.addEventListener("click", () => {
 
@@ -259,6 +217,7 @@ document.querySelectorAll(".polaroid").forEach((botao) => {
         mensagemModal.textContent = memoria.mensagem;
 
         imagemModal.hidden = true;
+        imagemModal.src = memoria.imagem;
         imagemModal.alt = memoria.titulo;
 
         imagemModal.onload = () => {
@@ -268,8 +227,6 @@ document.querySelectorAll(".polaroid").forEach((botao) => {
         imagemModal.onerror = () => {
             imagemModal.hidden = true;
         };
-
-        imagemModal.src = memoria.imagem;
 
         modal.hidden = false;
         document.body.style.overflow = "hidden";
@@ -282,7 +239,7 @@ document.querySelectorAll(".polaroid").forEach((botao) => {
 
 
 // ==========================================
-// 7. FECHAR A JANELA DAS FOTOS
+// 7. FECHAR A JANELA DAS FOTOGRAFIAS
 // ==========================================
 
 function fecharModal() {
@@ -298,16 +255,15 @@ function fecharModal() {
 
 }
 
-
 botaoFechar.addEventListener("click", fecharModal);
 
+modal.addEventListener("click", (evento) => {
 
-document.querySelectorAll("[data-fechar-modal]").forEach((elemento) => {
-
-    elemento.addEventListener("click", fecharModal);
+    if (evento.target === modal) {
+        fecharModal();
+    }
 
 });
-
 
 document.addEventListener("keydown", (evento) => {
 
@@ -319,25 +275,30 @@ document.addEventListener("keydown", (evento) => {
 
 
 // ==========================================
-// 8. LUZINHAS NO FUNDO
+// 8. ESTRELAS DO UNIVERSO
 // ==========================================
 
-const fundoLuzes = document.getElementById("luzes-fundo");
+const fundoEstrelas = document.getElementById("estrelas");
 
-for (let i = 0; i < 28; i++) {
+for (let i = 0; i < 90; i++) {
 
-    const luz = document.createElement("span");
+    const estrela = document.createElement("span");
 
-    luz.classList.add("luz");
-    luz.textContent = "✦";
+    estrela.classList.add("estrelinha");
+    estrela.textContent = Math.random() > 0.5 ? "✦" : "·";
 
-    luz.style.left = `${Math.random() * 100}%`;
-    luz.style.top = `${Math.random() * 100}%`;
+    estrela.style.left = `${Math.random() * 100}%`;
+    estrela.style.top = `${Math.random() * 100}%`;
 
-    luz.style.fontSize = `${7 + Math.random() * 10}px`;
-    luz.style.animationDelay = `${Math.random() * 4}s`;
-    luz.style.animationDuration = `${2 + Math.random() * 3}s`;
+    estrela.style.fontSize =
+        `${5 + Math.random() * 12}px`;
 
-    fundoLuzes.appendChild(luz);
+    estrela.style.animationDelay =
+        `${Math.random() * 4}s`;
+
+    estrela.style.animationDuration =
+        `${2 + Math.random() * 4}s`;
+
+    fundoEstrelas.appendChild(estrela);
 
 }
