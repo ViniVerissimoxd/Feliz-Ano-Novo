@@ -194,14 +194,38 @@ botaoMusica.addEventListener("click", async () => {
 // 5. CARREGAMENTO DAS FOTOGRAFIAS
 // ==========================================
 
-document.querySelectorAll(".area-foto img").forEach((imagem) => {
+document.querySelectorAll(".polaroid").forEach((botao) => {
 
+    // Identifica qual fotografia pertence a esta moldura.
+    const indice = Number(botao.dataset.foto);
+
+    // Busca as informações da fotografia no array memorias.
+    const memoria = memorias[indice];
+
+    // Encontra a imagem dentro da moldura Polaroid.
+    const imagem = botao.querySelector(".area-foto img");
+
+    // Verifica se os elementos existem.
+    if (!memoria || !imagem) return;
+
+    // Coloca o caminho correto da fotografia.
+    imagem.src = memoria.imagem;
+
+    // Define o texto alternativo.
+    imagem.alt = memoria.titulo;
+
+    // Quando a imagem carregar corretamente:
     imagem.addEventListener("load", () => {
+
         imagem.parentElement.classList.add("tem-foto");
+
     });
 
+    // Se houver erro ao carregar:
     imagem.addEventListener("error", () => {
+
         imagem.style.display = "none";
+
     });
 
 });
