@@ -1,1 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251d">
 
+    <title>Uma história chamada nós ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="luzes-fundo" id="luzes-fundo"></div>
+
+    <!-- PRIMEIRA TELA -->
+    <header class="hero">
+
+        <p class="pequeno-titulo">UMA HISTÓRIA CHAMADA NÓS</p>
+
+        <h1>
+            Meu lugar favorito<br>
+            é ao seu lado.
+            <span>♡</span>
+        </h1>
+
+        <p class="subtitulo">
+            Fiz este pequeno espaço para guardar um pouco
+            de tudo que sinto por você.
+        </p>
+
+        <button class="botao-musica" id="botao-musica">
+            <span id="icone-musica">♫</span>
+            <span id="texto-musica">Tocar nossa música</span>
+        </button>
+
+        <p class="aviso-musica" id="aviso-musica">
+            Uma música para acompanhar nossa história.
+        </p>
+
+        <a href="#contador" class="seta-descer">
+            ↓
+        </a>
+
+        <audio id="musica" src="musica.mp3" loop preload="none"></audio>
+
+    </header>
+
+
+    <main>
+
+        <!-- CONTADOR DO NAMORO -->
+        <section class="secao contador-secao" id="contador">
+
+            <p class="etiqueta">O TEMPO MAIS BONITO</p>
+
+            <h2>
+                Desde que você chegou,<br>
+                minha vida tem mais cor.
+            </h2>
+
+            <p class="texto-intro">
+                E olha só quanto tempo já faz que começamos
+                a escrever nossa história...
+            </p>
+
+            <div class="contador">
+
+                <div class="contador-item">
+                    <strong id="meses">0</strong>
+                    <span>meses juntos</span>
+                </div>
+
+                <div class="contador-item">
+                    <strong id="dias">0</strong>
+                    <span>dias de amor</span>
+                </div>
+
+                <div class="contador-item">
+                    <strong id="horas">0</strong>
+                    <span>horas juntos</span>
+                </div>
+
+            </div>
+
+            <p class="data-inicio" id="data-inicio">
+                Nossa história começou em...
+            </p>
+
+        </section>
+
+
+        <!-- DECLARAÇÃO -->
+        <section class="secao declaracao">
+
+            <div class="linha-decorativa">✦</div>
+
+            <p class="etiqueta">UM POUQUINHO DO QUE SINTO</p>
+
+            <h2>
+                Entre tantas coisas<br>
+                bonitas da vida...
+            </h2>
+
+            <p class="mensagem-principal">
+                Você continua sendo uma das minhas
+                partes favoritas dela.
+                <br><br>
+                Obrigado por cada sorriso, cada abraço,
+                cada conversa e por todos os momentos
+                que estamos construindo juntos.
+                <br><br>
+                Que ainda venham muitos capítulos
+                dessa nossa história.
+            </p>
+
+            <p class="assinatura">
+                Eu escolheria você de novo. ♡
+            </p>
+
+        </section>
+
+
+        <!-- PEQUENA TRANSIÇÃO -->
+        <section class="secao transicao">
+
+            <p class="etiqueta">E SABE O QUE É MAIS BONITO?</p>
+
+            <h2>
+                Ainda temos tantas<br>
+                lembranças para criar...
+            </h2>
+
+            <p>
+                Mas algumas delas já merecem
+                um lugar especial.
+            </p>
+
+            <div class="coracao">♡</div>
+
+        </section>
+
+
+        <!-- ÁRVORE DE NATAL COM AS CINCO FOTOS -->
+        <section class="secao arvore-secao" id="memorias">
+
+            <p class="etiqueta">NOSSO PEQUENO UNIVERSO</p>
+
+            <h2>
+                Uma árvore feita<br>
+                das nossas memórias.
+            </h2>
+
+            <p class="instrucao-fotos">
+                Toque em cada fotografia para abrir
+                uma lembrança especial. ❤️
+            </p>
+
+            <div class="arvore">
+
+                <div class="estrela">★</div>
+
+                <div class="folhagem"></div>
+
+                <div class="tronco"></div>
+
+                <!-- FOTO 1 -->
+                <button class="polaroid foto-1" data-foto="0" type="button">
+                    <span class="area-foto">
+                        <img src="fotos/foto1.jpg" alt="Nossa primeira lembrança">
+                        <span class="placeholder">♡</span>
+                    </span>
+                    <span class="legenda-foto">Memória 01</span>
+                </button>
+
+                <!-- FOTO 2 -->
+                <button class="polaroid foto-2" data-foto="1" type="button">
+                    <span class="area-foto">
+                        <img src="fotos/foto2.jpg" alt="Nossa segunda lembrança">
+                        <span class="placeholder">♡</span>
+                    </span>
+                    <span class="legenda-foto">Memória 02</span>
+                </button>
+
+                <!-- FOTO 3 -->
+                <button class="polaroid foto-3" data-foto="2" type="button">
+                    <span class="area-foto">
+                        <img src="fotos/foto3.jpg" alt="Nossa terceira lembrança">
+                        <span class="placeholder">♡</span>
+                    </span>
+                    <span class="legenda-foto">Memória 03</span>
+                </button>
+
+                <!-- FOTO 4 -->
+                <button class="polaroid foto-4" data-foto="3" type="button">
+                    <span class="area-foto">
+                        <img src="fotos/foto4.jpg" alt="Nossa quarta lembrança">
+                        <span class="placeholder">♡</span>
+                    </span>
+                    <span class="legenda-foto">Memória 04</span>
+                </button>
+
+                <!-- FOTO 5 -->
+                <button class="polaroid foto-5" data-foto="4" type="button">
+                    <span class="area-foto">
+                        <img src="fotos/foto5.jpg" alt="Nossa quinta lembrança">
+                        <span class="placeholder">♡</span>
+                    </span>
+                    <span class="legenda-foto">Memória 05</span>
+                </button>
+
+            </div>
+
+            <p class="frase-final">
+                Meu presente de Natal é ter você. 🎄
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JANELA QUE ABRE AO CLICAR NAS FOTOS -->
+    <div class="modal" id="modal-foto" hidden>
+
+        <div class="modal-fundo" data-fechar-modal></div>
+
+        <div class="modal-conteudo" role="dialog"
+             aria-modal="true" aria-labelledby="titulo-modal">
+
+            <button class="fechar-modal" id="fechar-modal"
+                    aria-label="Fechar">
+                ×
+            </button>
+
+            <img id="imagem-modal" src="" alt="Fotografia da lembrança">
+
+            <p class="modal-etiqueta">UMA LEMBRANÇA NOSSA ♡</p>
+
+            <h2 id="titulo-modal">Título da lembrança</h2>
+
+            <p id="mensagem-modal">
+                Mensagem especial.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        Feito com amor, especialmente para você. ♡
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
