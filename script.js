@@ -39,13 +39,13 @@ const memorias = [
     },
 
     {
-        imagem: "fotos/foto4.jpg",
-        titulo: "Mais uma lembrança",
-        mensagem: "Que a nossa história continue sendo cheia de momentos assim."
+        imagem: "fotos/20261203_203513.jpg",
+        titulo: "Minha melhor companhia",
+        mensagem: "Minha pessoa preferida para passear ou experimentar coisas novas."
     },
 
     {
-        imagem: "fotos/foto5.jpg",
+        imagem: "fotos/IMG-20261220-WA0033.jpg",
         titulo: "Meu lugar favorito",
         mensagem: "Não importa o lugar. Estando com você, sempre me sinto em casa."
     }
