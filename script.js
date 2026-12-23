@@ -8,7 +8,7 @@
 // Exemplo: 15 de junho de 2024, às 20h30:
 // new Date("2024-06-15T20:30:00")
 
-const DATA_INICIO = new Date("2024-01-01T00:00:00");
+const DATA_INICIO = new Date("2026-03-28T12:05:00");
 
 
 // ==========================================
